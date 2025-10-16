@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contáctanos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/Contactanos.css">
+</head>
+<body>
+      <!-- Barra de navegación -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="login-btn">Login</button>
+    </div>
+    <div class="nav-center">
+      <a href="../html/Principal.html">Inicio</a>
+      <a href="../html/Temas.html" >Temas</a>
+      <a href="../html/Nosotros.html">Nosotros</a>
+      <a href="../html/Contactanos.html" class="active">Atencion</a>
+    </div>
+    <div class="nav-right">
+      <img src="../archivos/logo1.png" alt="Logo" class="logo">
+    </div>
+  </nav>
+    <!-- Contenido principal -->
+  <div class="contact-container">
+    <!-- LADO IZQUIERDO -->
+    <div class="contact-left">
+      <i class="fab fa-facebook" onclick="window.open('https://facebook.com', '_blank')"></i>
+      <i class="fab fa-instagram" onclick="window.open('https://instagram.com', '_blank')"></i>
+      <div>
+        <i class="fas fa-phone" id="phone-icon"></i>
+        <div id="phone-number" class="phone-number">+591 4 4456789</div>
+      </div>
+    </div>
+
+    <!-- LADO DERECHO -->
+    <div class="contact-right">
+      <div class="whatsapp-window">
+        <div class="whatsapp-header">
+          <i class="fab fa-whatsapp"></i>
+          <h3>Chat con nosotros</h3>
+        </div>
+        <div class="whatsapp-body" id="chat-preview">
+          Hola 👋, ¿en qué podemos ayudarte hoy?
+        </div>
+        <div class="whatsapp-footer">
+          <input type="text" id="whatsapp-message" placeholder="Escribe tu mensaje...">
+          <button onclick="sendToWhatsApp()">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script  src="../js/Contactanos.js"></script>
+</body>
+</html>

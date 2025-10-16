@@ -1,0 +1,153 @@
+/* Paleta */
+:root {
+    --color1: #001D39;
+    --color2: #0A4174;
+    --color3: #49769F;
+    --color4: #4E8EA2;
+    --color5: #6EA2B3;
+    --color6: #7BBDE8;
+    --color7: #BDD8E9;
+}
+
+/* Estilo general */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, var(--color1), var(--color4), var(--color7));
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    position: fixed;
+    width: 96%;
+    top: 0;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0px 0px 4px 2px #fff;
+}
+
+.nav-left .login-btn {
+    background: var(--color6);
+    border: none;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-left .login-btn:hover {
+    background: var(--color3);
+}
+
+.nav-center a {
+    text-decoration: none;
+    color: #fff;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-center a:hover,
+.nav-center .active {
+    color: var(--color6);
+    border-bottom: double;
+    border-radius: 3px;
+}
+
+ .nav-right{
+   margin-right: 60px;
+ }
+
+.logo {
+    height: 45px;
+    width: auto;
+}
+
+/* Contenido principal */
+.main-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding-top: 80px;
+    gap: 60px;
+}
+
+.image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.fade-in-image {
+    width: 80%;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translateX(-100px);
+    animation: fadeInMove 1.2s ease forwards;
+}
+
+@keyframes fadeInMove {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.text-content {
+    flex: 1;
+    padding-right: 60px;
+}
+
+.text-content h1 {
+    font-size: 2.5rem;
+    color: var(--color7);
+    margin-bottom: 20px;
+}
+
+.text-content p {
+    font-size: 1.1rem;
+    color: #e8f4fc;
+    line-height: 1.7;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 100px 20px;
+        margin-top: 90px;
+    }
+
+    .text-content {
+        padding: 0;
+    }
+
+    .fade-in-image {
+        width: 90%;
+    }
+    .navbar{
+        padding: 2px 0px;
+        width: 100%;
+    }
+    .nav-center a{
+        margin: 0 4px;
+    }
+    .nav-left{
+        padding-left: 5px;
+    }
+    .nav-right{
+        margin-right: 5px;
+    }
+}

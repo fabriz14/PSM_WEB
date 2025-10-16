@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temas - Salud Mental</title>
+  <link rel="stylesheet" href="../css/Temas.css">
+</head>
+<body>
+    <!-- Barra de navegación -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="login-btn">Login</button>
+    </div>
+    <div class="nav-center">
+      <a href="../html/Principal.html">Inicio</a>
+      <a href="../html/Temas.html" class="active">Temas</a>
+      <a href="../html/Nosotros.html">Nosotros</a>
+      <a href="../html/Contactanos.html">Atencion</a>
+    </div>
+    <div class="nav-right">
+      <img src="../archivos/logo1.png" alt="Logo" class="logo">
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <section class="temas-container">
+    <!-- Menú lateral -->
+    <div class="temas-menu">
+      <button class="tema-btn active" data-tema="bipolaridad">Bipolaridad</button>
+      <button class="tema-btn" data-tema="depresion">Depresión</button>
+      <button class="tema-btn" data-tema="esquizofrenia">Esquizofrenia</button>
+      <button class="tema-btn" data-tema="estres">Estrés</button>
+    </div>
+
+    <!-- Contenido dinámico -->
+    <div class="tema-contenido" id="tema-contenido">
+      <img src="../archivos/gif/bipolaridad.gif" alt="Bipolaridad" class="tema-gif fade-in">
+      <div class="tema-texto fade-in">
+        <h2>Bipolaridad</h2>
+        <p>
+          La bipolaridad es un trastorno del estado de ánimo que provoca cambios extremos en los niveles de energía, comportamiento y emociones. 
+          Las personas pueden experimentar periodos de euforia (manía) y depresión, afectando su vida diaria y sus relaciones.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/Temas.js"></script>
+</body>
+</html>

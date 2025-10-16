@@ -1,0 +1,168 @@
+/* Estilos para la página "Nosotros" */
+    :root {
+    --color1: #001D39;
+    --color2: #0A4174;
+    --color3: #49769F;
+    --color4: #4E8EA2;
+    --color5: #6EA2B3;
+    --color6: #7BBDE8;
+    --color7: #BDD8E9;
+}
+
+/* Estilo general */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, var(--color1), var(--color4), var(--color7));
+    color: #fff;
+    overflow-x: hidden;
+}
+
+    /* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    position: fixed;
+    width: 96%;
+    top: 0;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0px 0px 4px 2px #fff;
+}
+
+.nav-left .login-btn {
+    background: var(--color6);
+    border: none;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-left .login-btn:hover {
+    background: var(--color3);
+}
+
+.nav-center a {
+    text-decoration: none;
+    color: #fff;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-center a:hover,
+.nav-center .active {
+    color: var(--color6);
+    border-bottom: double;
+    border-radius: 3px;
+}
+
+ .nav-right{
+   margin-right: 60px;
+ }
+
+.logo {
+    height: 45px;
+    width: auto;
+}
+
+    .nosotros-container {
+      width: 80%;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 40px;
+      text-align: center;
+      margin: 100px;
+    }
+
+    .nosotros-header h1 {
+      font-size: 2rem;
+      color: #004F2D;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .nosotros-content {
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #C9E9D2;
+      border-radius: 20px;
+      padding: 30px;
+      width: 34%;
+      min-width: 280px;
+      text-align: left;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: #087f5b;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      color: #004F2D;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #333;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 768px) {
+      .nosotros-content {
+        flex-direction: column;
+        align-items: center;
+      }
+      .nosotros-container{
+        margin: 0px;
+      }
+      .card {
+        width: 90%;
+      }
+       .navbar{
+        padding: 2px 0px;
+        width: 100%;
+    }
+    .nav-center a{
+        margin: 0 4px;
+    }
+    .nav-left{
+        padding-left: 5px;
+    }
+    .nav-right{
+        margin-right: 5px;
+    }
+    }
+
+    /* Animación al entrar */
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: all 0.8s ease;
+    }
+  
