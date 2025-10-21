@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario de Evaluación</title>
+  <link rel="stylesheet" href="../css/Formulario.css" />
+</head>
+<body>
+   <!-- Barra de navegación -->
+  <nav class="navbar">
+  <div class="nav-left">
+    <img src="../archivos/imagenes/IMG-20251013-WA0033.jpg" alt="Perfil" class="profile-icon" id="profileBtn">
+  </div>
+
+  <div class="nav-center">
+    <a href="../html/Especialidades_P.html">Especialidades</a>
+    <a href="../html/Agendar.html">Agendar</a>
+    <a href="../html/Formulario.html"  class="active">Formulario</a>
+  </div>
+
+  <div class="nav-right">
+    <img src="../archivos/logo1.png" alt="Logo" class="logo">
+  </div>
+</nav>
+
+<!-- Modal del perfil -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2>Perfil del usuario</h2>
+    <div class="profile-info">
+      <p><strong>Nombre:</strong> <span id="userName"></span></p>
+      <p><strong>Correo:</strong> <span id="userEmail"></span></p>
+      <p><strong>Rol:</strong> <span id="userRole"></span></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+  </div>
+</div>
+
+  <div class="container">
+    <h2>Formulario de Evaluación Psicológica</h2>
+
+    <form id="formEvaluacion">
+
+      <label for="ansiedad">¿Sufres de ansiedad o estrés?</label>
+      <select name="ansiedad" id="ansiedad" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+        <option value="A veces">A veces</option>
+      </select>
+
+      <label for="autolesion">¿Has tenido pensamientos de autolesionarte?</label>
+      <select name="autolesion" id="autolesion" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+        <option value="A veces">A veces</option>
+      </select>
+
+      <label for="depresion">¿Con qué frecuencia experimentas síntomas de depresión?</label>
+      <select name="depresion" id="depresion" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Nunca">Nunca</option>
+        <option value="Rara vez">Rara vez</option>
+        <option value="A veces">A veces</option>
+        <option value="Frecuentemente">Frecuentemente</option>
+        <option value="Siempre">Siempre</option>
+      </select>
+
+      <label for="antecedentes">¿Tienes antecedentes familiares de enfermedades mentales?</label>
+      <select name="antecedentes" id="antecedentes" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="objetivo">¿Qué esperas lograr con el tratamiento?</label>
+      <textarea name="objetivo" id="objetivo" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+
+      <button type="submit">Enviar formulario</button>
+
+      <div id="mensaje"></div>
+    </form>
+  </div>
+
+  <script src="../js/Formulario.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+
+:root {
+    --color1: #001D39;
+    --color2: #0A4174;
+    --color3: #49769F;
+    --color4: #4E8EA2;
+    --color5: #6EA2B3;
+    --color6: #7BBDE8;
+    --color7: #BDD8E9;
+}
+
+/* Estilo general */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, var(--color1), var(--color4), var(--color7));
+    color: #fff;
+    overflow-x: hidden;
+}
+
+    /* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    position: fixed;
+    width: 96%;
+    top: 0;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0px 0px 4px 2px #fff;
+}
+.nav-left img.profile-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-left img.profile-icon:hover {
+  transform: scale(1.1);
+}
+
+.nav-center a {
+    text-decoration: none;
+    color: #fff;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-center a:hover,
+.nav-center .active {
+    color: var(--color6);
+    border-bottom: double;
+    border-radius: 3px;
+}
+
+ .nav-right{
+   margin-right: 60px;
+ }
+
+.logo {
+    height: 45px;
+    width: auto;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  color: #001d39;
+  padding: 2rem;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 25px;
+  color: #333;
+  cursor: pointer;
+}
+
+.profile-info {
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.logout-btn {
+  background: #ff5757;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background: #e04747;
+}
+
+
+    .buscador-container {
+      text-align: center;
+      margin: 30px 0;
+      margin-top: 100px;
+    }
+
+    .buscador-container input {
+      padding: 10px 15px;
+      width: 60%;
+      max-width: 400px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card-profesional {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+      max-width: 304px;
+    }
+
+    .card-profesional:hover {
+      transform: scale(1.03);
+    }
+
+    .card-profesional img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .card-profesional h3 {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .card-profesional p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* --- MODAL2 --- */
+    .modal2 {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal2-content {
+      background: #fff;
+      border-radius: 15px;
+      margin: 5% auto;
+      padding: 25px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: aparecer 0.3s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cerrar2 {
+      float: right;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .cerrar2:hover {
+      color: #000;
+    }
+
+    .modal2-content h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #001d39;
+    }
+
+    .modal2 label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #001d39;
+    }
+
+    .modal2 input, .modal2 textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .modal2 button {
+      margin-top: 20px;
+      width: 100%;
+      background: #4e73df;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .modal2 button:hover {
+      background: #2e59d9;
+    }
+  
+     @media (max-width: 800px) {
+
+    .navbar{
+        padding: 2px 0px;
+        width: 100%;
+    }
+    .nav-center a{
+        margin: 0 4px;
+    }
+    .nav-left{
+        padding-left: 5px;
+    }
+    .nav-right{
+        margin-right: 5px;
+    }
+    .card-profesional{
+      max-width: 100%;
+    }
+ }

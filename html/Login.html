@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso - Clínica Salud Mental</title>
+  <link rel="stylesheet" href="../css/Login.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Bienvenido</h1>
+
+    <div class="tab-buttons">
+      <button id="btnLogin" class="active">Iniciar Sesión</button>
+      <button id="btnRegister">Registrarse</button>
+    </div>
+
+    <!-- Login -->
+    <form id="loginForm" class="form active">
+      <input type="email" id="loginEmail" placeholder="Correo electrónico" required>
+      <input type="password" id="loginPassword" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+      <p id="loginError" class="error"></p>
+    </form>
+
+    <!-- Registro -->
+    <form id="registerForm" class="form">
+      <input type="text" id="registerName" placeholder="Nombre completo" required>
+      <input type="email" id="registerEmail" placeholder="Correo electrónico" required>
+      <input type="password" id="registerPassword" placeholder="Contraseña" required>
+      <button type="submit">Crear cuenta</button>
+      <p id="registerError" class="error"></p>
+    </form>
+  </div>
+
+  <script src="../js/Login.js"></script>
+</body>
+</html>
