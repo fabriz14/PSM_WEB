@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Especialidades</title>
+  <link rel="stylesheet" href="../css/Crear_Especialidades.css" />
+</head>
+<body>
+    <!-- Barra de navegación -->
+  <nav class="navbar">
+  <div class="nav-left">
+    <img src="../archivos/imagenes/IMG-20251013-WA0033.jpg" alt="Perfil" class="profile-icon" id="profileBtn">
+  </div>
+
+  <div class="nav-center">
+    <a href="../html/Crear_Especialidades.html" class="active">Especialidades</a>
+    <a href="#" >Profesionales</a>
+    <a href="#">Citas</a>
+  </div>
+
+  <div class="nav-right">
+    <img src="../archivos/logooo.png" alt="Logo" class="logo">
+  </div>
+</nav>
+
+<!-- Modal del perfil -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2>Perfil del usuario</h2>
+    <div class="profile-info">
+      <p><strong>Nombre:</strong> <span id="userName"></span></p>
+      <p><strong>Correo:</strong> <span id="userEmail"></span></p>
+      <p><strong>Rol:</strong> <span id="userRole"></span></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+  </div>
+</div>
+  <div class="container">
+    <h1>Gestión de Especialidades</h1>
+
+   <form id="formEspecialidad" enctype="multipart/form-data">
+  <input type="text" id="nombre" placeholder="Nombre de especialidad" required />
+  <textarea id="descripcion" placeholder="Descripción (opcional)"></textarea>
+  <input type="file" id="imagen" accept="image/*">
+  <button type="submit">Agregar</button>
+</form>
+
+    <h2>Lista de Especialidades</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Imagen</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tablaEspecialidades"></tbody>
+    </table>
+  </div>
+
+  <script src="../js/Crear_Especialidades.js"></script>
+</body>
+</html>

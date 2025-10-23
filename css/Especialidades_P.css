@@ -16,6 +16,7 @@ body {
     background: linear-gradient(to bottom, var(--color1), var(--color4), var(--color7));
     color: #fff;
     overflow-x: hidden;
+    min-height: 88vh;
 }
 
     /* Navbar */

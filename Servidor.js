@@ -1,9 +1,10 @@
 const express = require("express");
-const sqlite3 = require("sqlite3").verbose();
+const mysql = require("mysql2");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
-
+const multer = require("multer");
+const path = require("path");
 const app = express();
 const PORT = 3000;
 
@@ -12,10 +13,31 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use('/archivos', express.static('archivos'));
 
-// Conexión con la base de datos
-const db = new sqlite3.Database("./DB/database.db", (err) => {
-  if (err) console.error("❌ Error al conectar con la base de datos:", err);
-  else console.log("✅ Conectado a la base de datos SQLite");
+// Configuración almacenamiento imágenes
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "archivos/imagenes"); // carpeta donde guardamos imágenes
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + path.extname(file.originalname)); // nombre único
+  }
+});
+const upload = multer({ storage });
+
+// Conexión con MySQL
+const db = mysql.createConnection({
+  host: "localhost",
+  user: "root",
+  password: "12345678", // cámbialo según tu configuración
+  database: "Andina"
+});
+
+db.connect((err) => {
+  if (err) {
+    console.error("❌ Error al conectar con MySQL:", err);
+  } else {
+    console.log("✅ Conectado a MySQL correctamente");
+  }
 });
 
 // ----------------------------
@@ -29,27 +51,22 @@ app.post("/api/register", async (req, res) => {
       return res.status(400).json({ error: "Todos los campos son obligatorios" });
     }
 
-    // Encriptar contraseña
     const hash = await bcrypt.hash(contraseña, 10);
-
     const query = `
       INSERT INTO usuarios (nombre, email, contraseña, rol)
       VALUES (?, ?, ?, 'paciente')
     `;
-    db.run(query, [nombre, email, hash], function (err) {
+
+    db.query(query, [nombre, email, hash], (err, result) => {
       if (err) {
-        if (err.message.includes("UNIQUE")) {
+        if (err.code === "ER_DUP_ENTRY") {
           return res.status(400).json({ error: "El correo ya está registrado" });
         }
         console.error(err);
         return res.status(500).json({ error: "Error al registrar usuario" });
       }
 
-      res.json({
-        success: true,
-        message: "Usuario registrado correctamente",
-        user_id: this.lastID,
-      });
+      res.json({ success: true, message: "Usuario registrado correctamente", user_id: result.insertId });
     });
   } catch (error) {
     console.error(error);
@@ -58,7 +75,7 @@ app.post("/api/register", async (req, res) => {
 });
 
 // ----------------------------
-// 🔹 LOGIN DE USUARIO / ADMIN
+// 🔹 LOGIN
 // ----------------------------
 app.post("/api/login", (req, res) => {
   const { email, contraseña } = req.body;
@@ -67,140 +84,146 @@ app.post("/api/login", (req, res) => {
     return res.status(400).json({ error: "Faltan campos obligatorios" });
 
   const query = "SELECT * FROM usuarios WHERE email = ? AND activo = 1";
-  db.get(query, [email], async (err, user) => {
+  db.query(query, [email], async (err, results) => {
     if (err) return res.status(500).json({ error: "Error en la base de datos" });
 
-    if (!user) {
-      return res.status(404).json({ error: "Usuario no encontrado" });
-    }
+    const user = results[0];
+    if (!user) return res.status(404).json({ error: "Usuario no encontrado" });
 
-    // Comparar contraseña
     const isMatch = await bcrypt.compare(contraseña, user.contraseña);
     if (!isMatch) return res.status(401).json({ error: "Contraseña incorrecta" });
 
-    // Usuario válido
     res.json({
       success: true,
       message: "Inicio de sesión exitoso",
-      user: {
-        id: user.id,
-        nombre: user.nombre,
-        email: user.email,
-        rol: user.rol,
-      },
+      user: { id: user.id, nombre: user.nombre, email: user.email, rol: user.rol }
     });
   });
 });
 
 // ----------------------------
-// 🔹 CREAR ADMIN POR DEFECTO
+// 🔹 Crear Admin por defecto
 // ----------------------------
-db.get("SELECT * FROM usuarios WHERE email = 'admin@saludmental.com'", (err, row) => {
-  if (!row) {
+db.query("SELECT * FROM usuarios WHERE email = 'admin@saludmental.com'", (err, results) => {
+  if (results.length === 0) {
     const adminPassword = bcrypt.hashSync("admin123", 10);
-    db.run(
+    db.query(
       `INSERT INTO usuarios (nombre, email, contraseña, rol) VALUES (?, ?, ?, 'admin')`,
-      ["Administrador", "admin@saludmental.com", adminPassword],
-      (err) => {
-        if (err) console.error("❌ Error creando admin:", err);
-        else console.log("👤 Admin por defecto creado: admin@saludmental.com / admin123");
-      }
+      ["Administrador", "admin@saludmental.com", adminPassword]
     );
+    console.log("👤 Admin creado: admin@saludmental.com / admin123");
   }
 });
 
 // ----------------------------
-// 📌 Obtener especialidades con sus profesionales
+// 📌 Obtener especialidades con profesionales
 // ----------------------------
-function dbAll(query, params = []) {
-  return new Promise((resolve, reject) => {
-    db.all(query, params, (err, rows) => {
-      if (err) reject(err);
-      else resolve(rows);
-    });
-  });
-}
+app.get("/api/especialidades", (req, res) => {
+  const queryEsp = "SELECT * FROM especialidades";
+  db.query(queryEsp, async (err, especialidades) => {
+    if (err) return res.status(500).json({ error: "Error al obtener especialidades" });
 
-app.get("/api/especialidades", async (req, res) => {
-  try {
-    const especialidades = await dbAll("SELECT * FROM especialidades");
-
-    const resultados = [];
-    for (const esp of especialidades) {
-      const profesionales = await dbAll(
-        "SELECT id, nombre, apellido, email, telefono, experiencia, imagen FROM profesionales WHERE especialidad_id = ?",
-        [esp.id]
-      );
-      resultados.push({ ...esp, profesionales });
-    }
+    const resultados = await Promise.all(especialidades.map(async esp => {
+      return new Promise((resolve, reject) => {
+        db.query(
+          "SELECT * FROM profesionales WHERE especialidad_id = ?",
+          [esp.id],
+          (err, profesionales) => {
+            if (err) reject(err);
+            resolve({ ...esp, profesionales });
+          }
+        );
+      });
+    }));
 
     res.json(resultados);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Error al obtener especialidades" });
-  }
+  });
 });
 
 // ----------------------------
 // 📌 Obtener profesionales
 // ----------------------------
-app.get("/api/profesionales", async (req, res) => {
-  try {
-    const profesionales = await dbAll("SELECT p.id, p.nombre, p.apellido, p.email, p.telefono, p.experiencia, p.imagen, p.especialidad_id, e.nombre AS especialidad FROM profesionales p JOIN especialidades e ON p.especialidad_id = e.id");
+app.get("/api/profesionales", (req, res) => {
+  const query = `
+    SELECT p.*, e.nombre AS especialidad
+    FROM profesionales p
+    JOIN especialidades e ON p.especialidad_id = e.id
+  `;
+  db.query(query, (err, profesionales) => {
+    if (err) return res.status(500).json({ error: "Error al obtener profesionales" });
     res.json(profesionales);
-  } catch (err) {
-    res.status(500).json({ error: "Error al obtener profesionales" });
-  }
+  });
 });
 
-//-----------------------------
-// Crear una nueva cita
-//-----------------------------
-app.post("/api/citas", async (req, res) => {
-  try {
-    const { paciente_id, especialidad_id, profesional_id, fecha, observaciones } = req.body;
+// ----------------------------
+// 📌 Crear cita
+// ----------------------------
+app.post("/api/citas", (req, res) => {
+  const { paciente_id, especialidad_id, profesional_id, fecha, observaciones } = req.body;
 
-    await db.run(
-      `INSERT INTO citas (paciente_id, especialidad_id, profesional_id, fecha, observaciones)
-       VALUES (?, ?, ?, ?, ?)`,
-      [paciente_id, especialidad_id, profesional_id, fecha, observaciones]
-    );
-
-    res.json({ mensaje: "Cita registrada correctamente" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Error al registrar cita" });
-  }
-});
-
-//-----------------------------
-// Guardar formulario de evaluación
-//----------------------------- 
-
-app.post("/api/formulario", async (req, res) => {
-    console.log("llega aqui");
-  try {
-    const { paciente_id, respuestas } = req.body;
-
-    if (!paciente_id || !respuestas) {
-      return res.status(400).json({ error: "Datos incompletos" });
+  db.query(
+    `INSERT INTO citas (paciente_id, especialidad_id, profesional_id, fecha, observaciones)
+     VALUES (?, ?, ?, ?, ?)`,
+    [paciente_id, especialidad_id, profesional_id, fecha, observaciones],
+    err => {
+      if (err) return res.status(500).json({ error: "Error al registrar cita" });
+      res.json({ mensaje: "Cita registrada correctamente" });
     }
-
-    const respuestasJSON = JSON.stringify(respuestas);
-     
-    await db.run(
-      `INSERT INTO formularios (paciente_id, tipo, respuestas)
-       VALUES (?, 'evaluacion', ?)`,
-      [paciente_id, respuestasJSON]
-    );
-
-    res.json({ message: "Formulario guardado correctamente" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Error al guardar el formulario" });
-  }
+  );
 });
 
+// ----------------------------
+// 📌 Guardar formulario
+// ----------------------------
+app.post("/api/formulario", (req, res) => {
+  const { paciente_id, respuestas } = req.body;
+  if (!paciente_id || !respuestas)
+    return res.status(400).json({ error: "Datos incompletos" });
+
+  const respuestasJSON = JSON.stringify(respuestas);
+  db.query(
+    `INSERT INTO formularios (paciente_id, tipo, respuestas)
+     VALUES (?, 'evaluacion', ?)`,
+    [paciente_id, respuestasJSON],
+    err => {
+      if (err) return res.status(500).json({ error: "Error al guardar formulario" });
+      res.json({ message: "Formulario guardado correctamente" });
+    }
+  );
+});
+
+
+// ----------------------------
+// 📌 Agregar especialidad
+// ----------------------------
+app.post("/api/especialidades", upload.single("imagen"), (req, res) => {
+  const { nombre, descripcion } = req.body;
+  const imagen = req.file ? `/archivos/imagenes/${req.file.filename}` : null;
+
+  if (!nombre) {
+    return res.status(400).json({ error: "El nombre es obligatorio" });
+  }
+
+  db.query(
+    "INSERT INTO especialidades (nombre, descripcion, imagen) VALUES (?, ?, ?)",
+    [nombre, descripcion, imagen],
+    (err, result) => {
+      if (err) return res.status(500).json({ error: "Error al registrar especialidad" });
+      res.json({ message: "Especialidad registrada con éxito", id: result.insertId });
+    }
+  );
+});
+
+// ----------------------------
+// 📌 Eliminar especialidad
+// ----------------------------
+app.delete("/api/especialidades/:id", (req, res) => {
+  const { id } = req.params;
+  db.query("DELETE FROM especialidades WHERE id = ?", [id], (err, result) => {
+    if (err) return res.status(500).json({ error: "No se puede eliminar. Está en uso." });
+    res.json({ message: "Especialidad eliminada correctamente" });
+  });
+});
 // ----------------------------
 // 🚀 Iniciar servidor
 // ----------------------------
