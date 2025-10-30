@@ -151,3 +151,13 @@ body {
         margin-right: 5px;
     }
 }
+
+
+@media (max-width: 400px) {
+    .nav-center a{
+        margin: 0 1px;
+    }
+    .main-content{
+        height: auto;
+    }
+}

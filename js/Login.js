@@ -70,7 +70,7 @@ loginForm.addEventListener("submit", async (e) => {
 
     // Redirigir según el rol
     if (data.user.rol === "admin") {
-      window.location.href = "../html/Admin.html";
+      window.location.href = "../html/Crear_Especialidades.html";
     } else {
       window.location.href = "../html/Especialidades_P.html";
     }

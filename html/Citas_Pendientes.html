@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citas Pendientes</title>
+  <link rel="stylesheet" href="../css/Citas_Pendientes.css">
+</head>
+<body>
+      <!-- Barra de navegación -->
+  <nav class="navbar">
+  <div class="nav-left">
+    <img src="../archivos/imagenes/IMG-20251013-WA0033.jpg" alt="Perfil" class="profile-icon" id="profileBtn">
+  </div>
+
+  <div class="nav-center">
+    <a href="../html/Crear_Especialidades.html" >Especialidades</a>
+    <a href="../html/Crear_Profesional.html" >Profesionales</a>
+    <a href="../html/Citas_Pendientes.html" class="active">Citas</a>
+  </div>
+
+  <div class="nav-right">
+    <img src="../archivos/logooo.png" alt="Logo" class="logo">
+  </div>
+</nav>
+
+<!-- Modal del perfil -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2>Perfil del usuario</h2>
+    <div class="profile-info">
+      <p><strong>Nombre:</strong> <span id="userName"></span></p>
+      <p><strong>Correo:</strong> <span id="userEmail"></span></p>
+      <p><strong>Rol:</strong> <span id="userRole"></span></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+  </div>
+</div>
+<div class="container">
+  <header>
+    <h1>Citas Pendientes o Solicitadas</h1>
+  </header>
+
+  <main>
+    <section style="overflow-x: auto;">
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Profesional</th>
+            <th>Especialidad</th>
+            <th>Fecha</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaCitasPendientes"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+  <script src="../js/Citas_Pendientes.js"></script>
+</body>
+</html>

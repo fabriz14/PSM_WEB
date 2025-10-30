@@ -224,6 +224,139 @@ app.delete("/api/especialidades/:id", (req, res) => {
     res.json({ message: "Especialidad eliminada correctamente" });
   });
 });
+
+// ----------------------------
+// 📌 Obtener todas las especialidades
+
+app.get("/api/especialidades", (req, res) => {
+  db.all("SELECT * FROM especialidades", [], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows);
+  });
+});
+
+// ----------------------------
+// 📌 Agregar profesional
+// ----------------------------
+app.post("/api/profesionales", upload.single("imagen"), (req, res) => {
+  const { nombre, apellido, email, telefono, experiencia, especialidad_id } = req.body;
+  const imagen = req.file ? `/archivos/imagenes/${req.file.filename}` : null;
+
+  // Validaciones básicas
+  if (!nombre || !apellido || !email || !telefono || !especialidad_id) {
+    return res.status(400).json({ error: "Todos los campos obligatorios deben completarse" });
+  }
+
+  db.query(
+    `INSERT INTO profesionales (nombre, apellido, email, telefono, experiencia, especialidad_id, imagen)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [nombre, apellido, email, telefono, experiencia, especialidad_id, imagen],
+    (err, result) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ error: "Error al registrar profesional" });
+      }
+      res.json({ message: "Profesional registrado con éxito", id: result.insertId });
+    }
+  );
+});
+
+// ----------------------------
+// 📌 Eliminar profesional
+// ----------------------------
+app.delete("/api/profesionales/:id", (req, res) => {
+  const { id } = req.params;
+
+  if (!id) return res.status(400).json({ error: "ID del profesional requerido" });
+
+  // Primero verificamos si existe para eliminar su imagen
+  db.query("SELECT imagen FROM profesionales WHERE id = ?", [id], (err, rows) => {
+    if (err) return res.status(500).json({ error: "Error al buscar profesional" });
+    if (rows.length === 0) return res.status(404).json({ error: "Profesional no encontrado" });
+
+    const imagenPath = rows[0].imagen
+      ? path.join(__dirname, rows[0].imagen)
+      : null;
+
+    db.query("DELETE FROM profesionales WHERE id = ?", [id], (err, result) => {
+      if (err) return res.status(500).json({ error: "Error al eliminar profesional" });
+
+      // Si existe una imagen asociada, la eliminamos del servidor
+      if (imagenPath && fs.existsSync(imagenPath)) {
+        fs.unlinkSync(imagenPath);
+      }
+
+      res.json({ message: "Profesional eliminado correctamente" });
+    });
+  });
+});
+
+// ----------------------------
+// 📌 Obtener citas pendientes
+// ----------------------------
+app.get("/api/citas/pendientes", (req, res) => {
+  const sql = `
+    SELECT c.id, c.fecha, c.estado, c.observaciones,
+           p.nombre AS paciente_nombre,
+           CONCAT(pr.nombre, ' ', pr.apellido) AS profesional_nombre,
+           e.nombre AS especialidad_nombre
+    FROM citas c
+    LEFT JOIN usuarios p ON c.paciente_id = p.id
+    LEFT JOIN profesionales pr ON c.profesional_id = pr.id
+    LEFT JOIN especialidades e ON c.especialidad_id = e.id
+    WHERE c.estado = 'pendiente'
+  `;
+
+  db.query(sql, (err, rows) => {
+    if (err) return res.status(500).json({ error: "Error al obtener citas pendientes" });
+    res.json(rows);
+  });
+});
+
+// ----------------------------
+// 📌 Actualizar estado de la cita
+// ----------------------------
+app.put("/api/citas/:id/estado", (req, res) => {
+  const { id } = req.params;
+  const { estado } = req.body;
+
+  if (!id || !estado) {
+    return res.status(400).json({ error: "Datos insuficientes para actualizar el estado" });
+  }
+
+  db.query(
+    "UPDATE citas SET estado = ? WHERE id = ?",
+    [estado, id],
+    (err, result) => {
+      if (err) return res.status(500).json({ error: "Error al actualizar estado de la cita" });
+      if (result.affectedRows === 0) return res.status(404).json({ error: "Cita no encontrada" });
+      res.json({ message: `Cita ${estado} con éxito` });
+    }
+  );
+});
+
+// ----------------------------
+// 📌 Obtener estado de la última solicitud de cita de un paciente
+// ----------------------------
+app.get("/api/estado_solicitud/:id", (req, res) => {
+  const { id } = req.params;
+  const query = `
+    SELECT estado, fecha 
+    FROM citas 
+    WHERE paciente_id = ? 
+    ORDER BY fecha DESC 
+    LIMIT 1
+  `;
+
+  db.query(query, [id], (err, result) => {
+    if (err) {
+      console.error("Error al obtener estado de solicitud:", err);
+      return res.status(500).json({ error: "Error en el servidor" });
+    }
+    res.json(result);
+  });
+});
+
 // ----------------------------
 // 🚀 Iniciar servidor
 // ----------------------------

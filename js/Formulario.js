@@ -49,27 +49,63 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Perfil y autenticación
 const user = JSON.parse(localStorage.getItem("user"));
-  if (!user || user.rol !== "paciente") window.location.href = "../html/Login.html";
+if (!user || user.rol !== "paciente") window.location.href = "../html/Login.html";
 
-  // Mostrar datos del usuario en el modal
-  document.getElementById("userName").textContent = user.nombre;
-  document.getElementById("userEmail").textContent = user.email;
-  document.getElementById("userRole").textContent = user.rol;
+// Mostrar datos del usuario en el modal
+document.getElementById("userName").textContent = user.nombre;
+document.getElementById("userEmail").textContent = user.email;
+document.getElementById("userRole").textContent = user.rol;
 
-  // Modal funcionalidad
-  const profileBtn = document.getElementById("profileBtn");
-  const modal = document.getElementById("profileModal");
-  const closeModal = document.getElementById("closeModal");
+// Modal funcionalidad
+const profileBtn = document.getElementById("profileBtn");
+const modal = document.getElementById("profileModal");
+const closeModal = document.getElementById("closeModal");
 
-  profileBtn.onclick = () => modal.style.display = "flex";
-  closeModal.onclick = () => modal.style.display = "none";
+profileBtn.onclick = () => {
+  modal.style.display = "flex";
+  cargarEstadoSolicitud(); 
+};
 
-  window.onclick = (event) => {
-    if (event.target === modal) modal.style.display = "none";
-  };
+closeModal.onclick = () => modal.style.display = "none";
 
-  // Cerrar sesión
-  document.getElementById("logoutBtn").addEventListener("click", () => {
-    localStorage.removeItem("user");
-    window.location.href = "../html/Login.html";
-  });
+window.onclick = (event) => {
+  if (event.target === modal) modal.style.display = "none";
+};
+
+// Cerrar sesión
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("user");
+  window.location.href = "../html/Login.html";
+});
+
+//ultima solicitud
+async function cargarEstadoSolicitud() {
+  const contenedorEstado = document.getElementById("estadoSolicitud");
+
+  try {
+    const response = await fetch(`http://localhost:3000/api/estado_solicitud/${user.id}`);
+    const data = await response.json();
+
+    if (!data || data.length === 0) {
+      contenedorEstado.innerHTML = `
+        <p><strong>Estado de solicitud:</strong> Usted no realizó ninguna solicitud.</p>
+      `;
+    } else {
+      const ultima = data[0];
+      let color = "black";
+      if (ultima.estado === "pendiente") color = "orange";
+      else if (ultima.estado === "aceptado") color = "green";
+      else if (ultima.estado === "rechazado") color = "red";
+
+      contenedorEstado.innerHTML = `
+        <p><strong>Estado de solicitud:</strong> <span style="color:${color};">${ultima.estado}</span></p>
+        <p><strong>Fecha:</strong> ${new Date(ultima.fecha).toLocaleDateString()}</p>
+      `;
+    }
+  } catch (error) {
+    console.error("Error al obtener estado de solicitud:", error);
+    contenedorEstado.innerHTML = `
+      <p><strong>Estado de solicitud:</strong> Error al cargar los datos.</p>
+    `;
+  }
+}

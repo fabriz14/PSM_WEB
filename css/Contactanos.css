@@ -227,3 +227,11 @@ body {
     }
     }
   
+    @media (max-width: 400px) {
+    .nav-center a{
+        margin: 0 1px;
+    }
+    .contact-container{
+      margin: 120px auto;
+    }
+}

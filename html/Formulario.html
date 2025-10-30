@@ -34,6 +34,9 @@
       <p><strong>Correo:</strong> <span id="userEmail"></span></p>
       <p><strong>Rol:</strong> <span id="userRole"></span></p>
     </div>
+    <hr>
+    <div id="estadoSolicitud" class="estado-solicitud"></div> 
+    <hr>
     <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
   </div>
 </div>
@@ -43,7 +46,7 @@
 
     <form id="formEvaluacion">
 
-      <label for="ansiedad">¿Sufres de ansiedad o estrés?</label>
+      <label for="ansiedad">¿Alguna vez has sentido ansiedad o preocupación constante sin una causa clara?</label>
       <select name="ansiedad" id="ansiedad" required>
         <option value="">Seleccione una opción</option>
         <option value="Sí">Sí</option>
@@ -51,7 +54,7 @@
         <option value="A veces">A veces</option>
       </select>
 
-      <label for="autolesion">¿Has tenido pensamientos de autolesionarte?</label>
+      <label for="autolesion">¿Has tenido dificultades para dormir debido al estrés o los pensamientos negativos?</label>
       <select name="autolesion" id="autolesion" required>
         <option value="">Seleccione una opción</option>
         <option value="Sí">Sí</option>
@@ -59,7 +62,7 @@
         <option value="A veces">A veces</option>
       </select>
 
-      <label for="depresion">¿Con qué frecuencia experimentas síntomas de depresión?</label>
+      <label for="depresion">¿Te has sentido triste o sin motivación durante varios días seguidos?</label>
       <select name="depresion" id="depresion" required>
         <option value="">Seleccione una opción</option>
         <option value="Nunca">Nunca</option>
@@ -69,19 +72,58 @@
         <option value="Siempre">Siempre</option>
       </select>
 
-      <label for="antecedentes">¿Tienes antecedentes familiares de enfermedades mentales?</label>
+      <label for="antecedentes">¿Sueles sentirte solo o incomprendido por los demás?</label>
       <select name="antecedentes" id="antecedentes" required>
         <option value="">Seleccione una opción</option>
         <option value="Sí">Sí</option>
         <option value="No">No</option>
       </select>
 
-      <label for="objetivo">¿Qué esperas lograr con el tratamiento?</label>
+      <label for="objetivo">¿Has pasado por momentos en los que perdiste interés en cosas que antes disfrutabas?</label>
       <textarea name="objetivo" id="objetivo" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
 
-      <button type="submit">Enviar formulario</button>
+      <label for="antecedentes">¿Sueles sentirte solo o incomprendido por los demás?</label>
+      <select name="antecedentes" id="antecedentes" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+      
 
+      <label for="antecedentes">¿Te cuesta concentrarte o tomar decisiones por sentirte abrumado?</label>
+      <select name="antecedentes" id="antecedentes" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="antecedentes">¿Has tenido ataques de pánico o momentos de miedo intenso sin motivo aparente?</label>
+      <select name="antecedentes" id="antecedentes" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="antecedentes">¿Sientes que tus emociones afectan tu rendimiento en el estudio o el trabajo?</label>
+      <select name="antecedentes" id="antecedentes" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+
+       <label for="antecedentes">¿Has pensado alguna vez en pedir ayuda psicológica o hablar con un profesional de salud mental?</label>
+      <select name="antecedentes" id="antecedentes" required>
+        <option value="">Seleccione una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+
+       <label for="objetivo">¿Que sueles hacer cuando tu estado de animo no es óptimo?</label>
+      <textarea name="objetivo" id="objetivo" rows="4" placeholder="Escribe tu respuesta aquí..." required></textarea>
+      
+      <button type="submit">Enviar formulario</button>
       <div id="mensaje"></div>
+      
     </form>
   </div>
 
